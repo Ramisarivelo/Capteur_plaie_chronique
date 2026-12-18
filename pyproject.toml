@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "capteur-plaie-chronique"
+version = "1.0.0"
+description = "Étude de classification de mesures de plaies avec évaluation par groupes"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "joblib==1.6.0",
+    "matplotlib==3.11.2",
+    "numpy==2.5.3",
+    "pandas==2.3.3",
+    "scikit-learn==1.9.1",
+    "scipy==1.18.1",
+    "threadpoolctl>=3.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff", "nbclient", "nbformat", "ipykernel"]
+notebook = ["jupyterlab>=4"]
+
+[project.scripts]
+plaies = "plaies.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
