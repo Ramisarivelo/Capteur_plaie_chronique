@@ -1,0 +1,309 @@
+{
+  "audit": {
+    "raw_rows": 312,
+    "duplicates": 12,
+    "rows": 300,
+    "groups": 50,
+    "classes": {
+      "aggravation": 78,
+      "amélioration": 69,
+      "en cours": 68,
+      "stagnante": 85
+    },
+    "missing_after_checks": {
+      "age": 18,
+      "surface_cm2": 30,
+      "temperature_c": 46,
+      "humidite_pct": 29,
+      "score_douleur": 22,
+      "jours_evolution": 16,
+      "phototype_peau": 21,
+      "exsudat": 0,
+      "sexe": 0,
+      "type_plaie": 0,
+      "localisation": 0
+    },
+    "groups_with_multiple_values": {
+      "age": 47,
+      "sexe": 47,
+      "phototype_peau": 47,
+      "type_plaie": 47,
+      "localisation": 49
+    },
+    "repeated_group_day_rows": 6
+  },
+  "seed": 42,
+  "labels": [
+    "aggravation",
+    "amélioration",
+    "en cours",
+    "stagnante"
+  ],
+  "split": {
+    "train_rows": 243,
+    "train_groups": 40,
+    "test_rows": 57,
+    "test_groups": 10,
+    "shared_groups": 0,
+    "folds": [
+      {
+        "fit_groups": 33,
+        "validation_groups": 7,
+        "shared_groups": 0
+      },
+      {
+        "fit_groups": 31,
+        "validation_groups": 9,
+        "shared_groups": 0
+      },
+      {
+        "fit_groups": 33,
+        "validation_groups": 7,
+        "shared_groups": 0
+      },
+      {
+        "fit_groups": 31,
+        "validation_groups": 9,
+        "shared_groups": 0
+      },
+      {
+        "fit_groups": 32,
+        "validation_groups": 8,
+        "shared_groups": 0
+      }
+    ]
+  },
+  "cv": [
+    {
+      "name": "Random Forest",
+      "folds": [
+        {
+          "accuracy": 0.43137254901960786,
+          "f1_macro": 0.4153993855606759
+        },
+        {
+          "accuracy": 0.3333333333333333,
+          "f1_macro": 0.33315122377622375
+        },
+        {
+          "accuracy": 0.35555555555555557,
+          "f1_macro": 0.30275689223057645
+        },
+        {
+          "accuracy": 0.2653061224489796,
+          "f1_macro": 0.2548306530214425
+        },
+        {
+          "accuracy": 0.2978723404255319,
+          "f1_macro": 0.2745310245310245
+        }
+      ],
+      "mean_f1_macro": 0.3161338358239886,
+      "std_f1_macro": 0.056233544448745745,
+      "mean_accuracy": 0.3366879801566017
+    },
+    {
+      "name": "Gradient Boosting",
+      "folds": [
+        {
+          "accuracy": 0.37254901960784315,
+          "f1_macro": 0.34283568443051204
+        },
+        {
+          "accuracy": 0.4117647058823529,
+          "f1_macro": 0.4166057504873294
+        },
+        {
+          "accuracy": 0.2222222222222222,
+          "f1_macro": 0.2096950710108605
+        },
+        {
+          "accuracy": 0.32653061224489793,
+          "f1_macro": 0.31055730358504957
+        },
+        {
+          "accuracy": 0.2765957446808511,
+          "f1_macro": 0.2622986694677871
+        }
+      ],
+      "mean_f1_macro": 0.30839849579630774,
+      "std_f1_macro": 0.07038032456839104,
+      "mean_accuracy": 0.32193246092763345
+    },
+    {
+      "name": "SVM RBF",
+      "folds": [
+        {
+          "accuracy": 0.37254901960784315,
+          "f1_macro": 0.3221698672356567
+        },
+        {
+          "accuracy": 0.29411764705882354,
+          "f1_macro": 0.27190324295587454
+        },
+        {
+          "accuracy": 0.28888888888888886,
+          "f1_macro": 0.23205128205128206
+        },
+        {
+          "accuracy": 0.3469387755102041,
+          "f1_macro": 0.3463955026455026
+        },
+        {
+          "accuracy": 0.3829787234042553,
+          "f1_macro": 0.3407098416289593
+        }
+      ],
+      "mean_f1_macro": 0.30264594730345507,
+      "std_f1_macro": 0.0439836054139225,
+      "mean_accuracy": 0.33709461089400306
+    },
+    {
+      "name": "Régression logistique",
+      "folds": [
+        {
+          "accuracy": 0.3333333333333333,
+          "f1_macro": 0.3262674825174825
+        },
+        {
+          "accuracy": 0.2549019607843137,
+          "f1_macro": 0.2577700077700078
+        },
+        {
+          "accuracy": 0.3333333333333333,
+          "f1_macro": 0.31016042780748665
+        },
+        {
+          "accuracy": 0.24489795918367346,
+          "f1_macro": 0.2310032766422219
+        },
+        {
+          "accuracy": 0.40425531914893614,
+          "f1_macro": 0.38404675371292685
+        }
+      ],
+      "mean_f1_macro": 0.3018495896900252,
+      "std_f1_macro": 0.05363559808274074,
+      "mean_accuracy": 0.314144381156718
+    },
+    {
+      "name": "KNN",
+      "folds": [
+        {
+          "accuracy": 0.3137254901960784,
+          "f1_macro": 0.29931032290872106
+        },
+        {
+          "accuracy": 0.21568627450980393,
+          "f1_macro": 0.21546474358974357
+        },
+        {
+          "accuracy": 0.24444444444444444,
+          "f1_macro": 0.23729918666397795
+        },
+        {
+          "accuracy": 0.24489795918367346,
+          "f1_macro": 0.2528257402399279
+        },
+        {
+          "accuracy": 0.3404255319148936,
+          "f1_macro": 0.3090277777777778
+        }
+      ],
+      "mean_f1_macro": 0.2627855542360297,
+      "std_f1_macro": 0.03594555302608366,
+      "mean_accuracy": 0.2718359400497788
+    },
+    {
+      "name": "Classe majoritaire",
+      "folds": [
+        {
+          "accuracy": 0.27450980392156865,
+          "f1_macro": 0.1076923076923077
+        },
+        {
+          "accuracy": 0.27450980392156865,
+          "f1_macro": 0.1076923076923077
+        },
+        {
+          "accuracy": 0.28888888888888886,
+          "f1_macro": 0.11206896551724138
+        },
+        {
+          "accuracy": 0.2653061224489796,
+          "f1_macro": 0.10483870967741936
+        },
+        {
+          "accuracy": 0.3191489361702128,
+          "f1_macro": 0.12096774193548387
+        }
+      ],
+      "mean_f1_macro": 0.11065200650295201,
+      "std_f1_macro": 0.005652189388960282,
+      "mean_accuracy": 0.28447271107024374
+    }
+  ],
+  "selected": "Random Forest",
+  "holdout": {
+    "accuracy": 0.19298245614035087,
+    "f1_macro": 0.14119601328903653
+  },
+  "baseline": {
+    "name": "Classe majoritaire",
+    "label": "stagnante",
+    "accuracy": 0.2807017543859649,
+    "f1_macro": 0.1095890410958904
+  },
+  "confusion": [
+    [
+      5,
+      3,
+      0,
+      6
+    ],
+    [
+      5,
+      0,
+      1,
+      9
+    ],
+    [
+      4,
+      2,
+      0,
+      6
+    ],
+    [
+      7,
+      2,
+      1,
+      6
+    ]
+  ],
+  "per_class": {
+    "aggravation": {
+      "precision": 0.23809523809523808,
+      "recall": 0.35714285714285715,
+      "f1": 0.2857142857142857,
+      "support": 14
+    },
+    "amélioration": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 15
+    },
+    "en cours": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 12
+    },
+    "stagnante": {
+      "precision": 0.2222222222222222,
+      "recall": 0.375,
+      "f1": 0.27906976744186046,
+      "support": 16
+    }
+  }
+}
